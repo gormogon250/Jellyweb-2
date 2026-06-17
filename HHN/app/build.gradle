@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.hhn.firetv'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.hhn.firetv"
+        minSdk 25            // Fire OS 6 (2nd-gen stick) and up
+        targetSdk 34
+        versionCode 5
+        versionName "2.3"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug   // self-signed; fine for sideloading
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies { }   // intentionally none — pure platform WebView, fast sync
